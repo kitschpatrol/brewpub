@@ -5,11 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [0.5.2] - 2026-12-02
+
+### Security
+
+- Raise the `metascope` requirement to `^0.13.10`, which requires `fast-xml-parser` `^5.12.1` and excludes versions affected by `GHSA-474x-hrwr-fgx4` and `GHSA-7cfw-w2rf-f3jc`.
+
+### Documentation
+
+- Update the README’s contribution guide to describe `chagent`, link to the changelog, and simplify the guidance on unsolicited pull requests.
+- Refer to Cargo in the README’s roadmap for future formula templates.
 
 ### Maintenance
 
 - Stop reading and injecting `NPM_TOKEN` from 1Password in the release script.
+- Add `chagent` `^0.8.0` to generate changelog entries during version bumps, backfill the changelog, and update the GitHub release-notes action to v3.
+- Update the `lognow` and `semver` runtime requirements to `^0.8.9` and `^7.8.6`, respectively.
+- Refresh development dependencies and pnpm to 12.25.1, including shared-config 8.15, tsdown, Vitest, MSW, CLI-help tooling, and the copy of `brewpub` used by the release script.
+- Allow pnpm to link tsdown’s bundled agent skill, adopt shared-config’s changelog and `chagent` exclusions, and drop the temporary `chagent` release-age exemption.
+- Refresh the GitHub Actions that install pnpm in CI, sync repository metadata, and run dependency maintenance and open pull requests.
 
 ## [0.5.1] - 2026-11-01
 
@@ -126,7 +142,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Establish TypeScript builds and package validation, mocked tests, shared linting and formatting, cross-platform CI, link checking, and release automation.
 
-[Unreleased]: https://github.com/kitschpatrol/brewpub/compare/v0.5.1...HEAD
 [0.1.0]: https://github.com/kitschpatrol/brewpub/releases/tag/v0.1.0
 [0.2.0]: https://github.com/kitschpatrol/brewpub/compare/v0.1.0...v0.2.0
 [0.3.0]: https://github.com/kitschpatrol/brewpub/compare/v0.2.0...v0.3.0
@@ -134,3 +149,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.4.0]: https://github.com/kitschpatrol/brewpub/compare/v0.3.1...v0.4.0
 [0.5.0]: https://github.com/kitschpatrol/brewpub/compare/v0.4.0...v0.5.0
 [0.5.1]: https://github.com/kitschpatrol/brewpub/compare/v0.5.0...v0.5.1
+[0.5.2]: https://github.com/kitschpatrol/brewpub/compare/v0.5.1...v0.5.2
