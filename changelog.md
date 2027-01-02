@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [0.5.3] - 2027-01-01
+
+### Changed
+
+- Stop wrapping CLI log messages and adding ANSI colors when output is piped or redirected.
+- Widen the TypeScript parameter type for `setLogger()` to accept writers whose `write()` method returns a boolean, including Node.js writable streams.
+
+### Fixed
+
+- Raise the `metascope` requirement to `^0.16.0` so packages in subdirectories can use the enclosing Git repository’s `origin` URL as the formula homepage when package metadata provides neither a homepage nor a repository URL.
+
+### Documentation
+
+- Update the README’s contribution guide to mention that `brewpub` publishes its own Homebrew formula.
+
+### Maintenance
+
+- Update the `lognow` and `yargs` runtime requirements to `^0.9.1` and `^18.2.1`, respectively.
+- Refresh development dependencies and pnpm to 12.31.0, including shared-config 8.16, `chagent` 0.11, tsdown, MSW, CLI-help tooling, and the copy of `brewpub` used by the release script.
+- Move the ESLint 10 peer dependency exception for `eslint-plugin-jsx-a11y` to a pnpm `:peer` override, drop the `unrs-resolver` build approval, and exempt `metascope@0.16.0` from the minimum release age.
+- Use `git merge-base --is-ancestor` to verify that release tags point to commits on the default branch.
+- Refresh the GitHub Actions that set up Node.js, generate release notes, publish releases, sync repository metadata, and open dependency update pull requests.
+- Extend the MIT license copyright notice through 2027.
+
 ## [0.5.2] - 2026-12-02
 
 ### Security
@@ -150,3 +174,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [0.5.0]: https://github.com/kitschpatrol/brewpub/compare/v0.4.0...v0.5.0
 [0.5.1]: https://github.com/kitschpatrol/brewpub/compare/v0.5.0...v0.5.1
 [0.5.2]: https://github.com/kitschpatrol/brewpub/compare/v0.5.1...v0.5.2
+[0.5.3]: https://github.com/kitschpatrol/brewpub/compare/v0.5.2...v0.5.3
